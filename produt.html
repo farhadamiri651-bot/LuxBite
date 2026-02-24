@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxBite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="product.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important;
+        }
+
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                opacity 0.3s ease;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ffffff;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ffffff;
+        }
+
+        body.cursor-hover .cursor-outline {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body.cursor-clicking .cursor-outline {
+            transform: translate(-50%, -50%) scale(0.9);
+            border-width: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+    <script>
+        const dot = document.querySelector(".cursor-dot");
+        const outline = document.querySelector(".cursor-outline");
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let outlineX = 0;
+        let outlineY = 0;
+
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.opacity = "1";
+            outline.style.opacity = "1";
+
+            dot.style.left = `${mouseX}px`;
+            dot.style.top = `${mouseY}px`;
+        });
+        function animate() {
+            outlineX += (mouseX - outlineX) * 0.12;
+            outlineY += (mouseY - outlineY) * 0.12;
+
+            outline.style.left = `${outlineX}px`;
+            outline.style.top = `${outlineY}px`;
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+        window.addEventListener("mouseover", (e) => {
+            if (e.target.closest("a, button")) {
+                document.body.classList.add("cursor-hover");
+            } else {
+                document.body.classList.remove("cursor-hover");
+            }
+        });
+
+        window.addEventListener("mousedown", () => document.body.classList.add("cursor-clicking"));
+        window.addEventListener("mouseup", () => document.body.classList.remove("cursor-clicking"));
+
+    </script>
+    <nav class="navbar">
+        <div class="logo">LuxBite</div>
+        <ul class="nav-links">
+            <li><a href="/produt.html">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="#nothing-hello">Contact</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li>
+                <div class="btns">
+                    <a href="/sing-product.html">
+                        <button class="btn">Login</button>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+    <p class="Big-Guy">
+        You can buy this Foods:
+    </p>
+    <div class="nothing">
+        <div class="group">
+            <div class="card"><img src="/images/160715154007_biryani_640x360_thinkstock_nocredit.jpg" alt=""></div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_16pog316pog316po.png" alt=""></div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_670flb670flb670f.png" alt="">
+            </div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_8amk2v8amk2v8amk.png" alt="">
+            </div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_mbvyv2mbvyv2mbvy.png" alt="">
+            </div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_ptsfwptsfwptsfwp.png" alt="">
+            </div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_uo20piuo20piuo20.png" alt="">
+            </div>
+        </div>
+        <div class="group">
+            <div class="card"><img src="/images/160715154007_biryani_640x360_thinkstock_nocredit.jpg" alt=""></div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_16pog316pog316po.png" alt=""></div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_670flb670flb670f.png" alt="">
+            </div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_8amk2v8amk2v8amk.png" alt="">
+            </div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_mbvyv2mbvyv2mbvy.png" alt="">
+            </div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_ptsfwptsfwptsfwp.png" alt="">
+            </div>
+            <div class="card"><img src="/images/Gemini_Generated_Image_uo20piuo20piuo20.png" alt="">
+            </div>
+        </div>
+    </div>
+    <div class="button">
+        <a href="/minu.html">
+            <button class="bttn">Order Now</button>
+        </a>
+    </div>
+    <section class="contact-container" id="nothing-hello">
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <div class="info-item">
+                <h4>Email</h4>
+                <p>farhadamiri651@gmail.com</p>
+            </div>
+            <div class="info-item">
+                <h4>Phone</h4>
+                <p>+989937227523</p>
+            </div>
+            <div class="info-item">
+                <h4>Office</h4>
+                <p>MaryCanoly street, Amam riza alley, Hazara Town</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <form action="/loader.html">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="What is in your mind"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send</button>
+            </form>
+        </div>
+    </section>
+</body>
+
+</html>

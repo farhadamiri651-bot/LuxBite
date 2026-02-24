@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important;
+        }
+
+        body {
+            background-color: #0f172a;
+            font-family: 'Josefin Sans', sans-serif;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ffffff;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ffffff;
+        }
+
+        body.cursor-hover .cursor-outline {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #fbff00;
+        }
+
+        body.cursor-clicking .cursor-outline {
+            transform: translate(-50%, -50%) scale(0.9);
+            border-width: 3px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: #333;
+            background-color: #927f13;
+        }
+
+        nav {
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgb(255, 254, 176);
+            border-bottom: 1px solid rgb(251, 255, 0);
+            backdrop-filter: blur(15px);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #5e5506;
+            letter-spacing: 1px;
+            text-shadow: 0px 2px yellow;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            position: relative;
+            font-size: 1.05rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: #000000;
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #000000;
+            text-shadow: 0 0 10px #48ff00;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .content {
+            flex: 3;
+            min-width: 300px;
+        }
+
+        .post {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background: #eee;
+            padding: 20px;
+            margin-left: 20px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .contact-info {
+            color: #fff;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+        }
+
+        .info-item h4 {
+            margin: 0 0 5px 0;
+            color: #fffb00;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .contact-form {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #fffb00;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .submit-btn,
+        .btn {
+            background-color: #fffb00;
+            color: rgb(0, 0, 0);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover,
+        .btn:hover {
+            background-color: #a1ac07;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <nav class="navbar">
+        <div class="logo">Loe</div>
+        <ul class="nav-links">
+            <li><a href="/produt.html">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="#nothing-hello">Contact</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li>
+                <div class="btns">
+                    <a href="/login.html">
+                        <button class="btn">Login</button>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+    <div class="container">
+        <main class="content">
+            <article class="post">
+                <h2>My First Blog Post</h2>
+                <p class="date">February 19, 2026</p>
+                <p>This is where your story begins. Using simple HTML and CSS, you can create a space that is entirely
+                    yours. No distracting plugins, just your words.</p>
+                <a href="#" class="read-more">Read More →</a>
+            </article>
+            <section class="contact-container" id="nothing-hello">
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <div class="info-item">
+                        <h4>Email</h4>
+                        <p>farhadamiri651@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Phone</h4>
+                        <p>+989937227523</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Office</h4>
+                        <p>MaryCanoly street, Amam riza alley, Hazara Town</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form action="/loader.html">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="What is in your mind"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const dot = document.querySelector(".cursor-dot");
+        const outline = document.querySelector(".cursor-outline");
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let outlineX = 0;
+        let outlineY = 0;
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.opacity = "1";
+            outline.style.opacity = "1";
+        });
+        function animate() {
+            outlineX += (mouseX - outlineX) * 0.15;
+            outlineY += (mouseY - outlineY) * 0.15;
+
+            outline.style.left = `${outlineX}px`;
+            outline.style.top = `${outlineY}px`;
+            dot.style.left = `${mouseX}px`;
+            dot.style.top = `${mouseY}px`;
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+        document.querySelectorAll("a, button, input, textarea").forEach(link => {
+            link.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
+            link.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
+        });
+        window.addEventListener("mousedown", () => document.body.classList.add("cursor-clicking"));
+        window.addEventListener("mouseup", () => document.body.classList.remove("cursor-clicking"));
+    </script>
+</body>
+
+</html>

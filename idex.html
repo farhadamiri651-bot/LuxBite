@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazaragi Clothe | The Art of Tradition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --dark: #0f0f0f;
+            --gold: #c5a059;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Fancy Cursor */
+        .cursor-dot {
+            width: 8px; height: 8px; background: var(--gold);
+            position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000;
+        }
+        .cursor-outline {
+            width: 40px; height: 40px; border: 1px solid var(--gold);
+            position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; width: 100%; padding: 30px 50px;
+            display: flex; justify-content: space-between; z-index: 100;
+            mix-blend-mode: difference;
+        }
+        .logo { font-weight: 500; letter-spacing: 4px; text-transform: uppercase; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            flex-direction: column; overflow: hidden;
+        }
+
+        .hero-h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 12vw;
+            line-height: 1;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .hero-h1 span {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        /* Floating Image Decoration */
+        .floating-img {
+            position: absolute;
+            width: 300px; height: 450px;
+            overflow: hidden;
+            border-radius: 150px; /* Capsule shape */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            opacity: 0.7;
+        }
+        .img-1 { top: 10%; left: 10%; transform: rotate(-10deg); }
+        .img-2 { bottom: 10%; right: 10%; transform: rotate(10deg); }
+
+        .floating-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Content Section */
+        .details {
+            height: 100vh; padding: 100px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--white); color: var(--dark);
+        }
+
+        .content-box { max-width: 700px; text-align: center; }
+        .content-box h2 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 20px; }
+        .content-box p { font-size: 1.2rem; line-height: 1.8; opacity: 0.8; }
+
+        footer { padding: 50px; text-align: center; font-size: 0.8rem; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <nav>
+        <div class="logo">HAZARAGI.</div>
+        <div>COLLECTION 2026</div>
+    </nav>
+
+    <section class="hero">
+        <div class="floating-img img-1">
+            <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600" alt="Embroidery Detail">
+        </div>
+        
+        <h1 class="hero-h1" id="title">
+            <span>H</span><span>a</span><span>z</span><span>a</span><span>r</span><span>a</span><span>g</span><span>i</span>
+            <br>
+            <span style="font-style: italic; color: var(--gold);">C</span><span>l</span><span>o</span><span>t</span><span>h</span><span>e</span>
+        </h1>
+
+        <div class="floating-img img-2">
+            <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600" alt="Traditional Pattern">
+        </div>
+    </section>
+
+    <section class="details">
+        <div class="content-box">
+            <h2>Timeless Threads</h2>
+            <p>Every stitch tells a story of the mountains. Our Hazaragi Clothe collection blends ancient embroidery techniques with modern silhouettes for the global citizen.</p>
+        </div>
+    </section>
+
+    <footer>&copy; 2026 HAZARAGI CLOTHE | PRESERVING EXCELLENCE</footer>
+
+    <script>
+        // 1. Smooth Custom Cursor
+        const dot = document.querySelector('.cursor-dot');
+        const outline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(dot, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(outline, { x: e.clientX - 16, y: e.clientY - 16, duration: 0.3 });
+        });
+
+        // 2. Title Animation (Letter by Letter)
+        window.addEventListener('load', () => {
+            gsap.to("#title span", {
+                y: 0,
+                opacity: 1,
+                duration: 1.2,
+                stagger: 0.05,
+                ease: "expo.out",
+                delay: 0.5
+            });
+        });
+
+        // 3. Scroll Effects
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Parallax for floating images
+        gsap.to(".img-1", {
+            scrollTrigger: { scrub: 1 },
+            y: -200,
+            rotate: 5
+        });
+
+        gsap.to(".img-2", {
+            scrollTrigger: { scrub: 1 },
+            y: 200,
+            rotate: -5
+        });
+
+        // Background Color Shift on Scroll
+        gsap.to("body", {
+            scrollTrigger: {
+                trigger: ".details",
+                start: "top 50%",
+                end: "top 0%",
+                scrub: true
+            },
+            backgroundColor: "#ffffff",
+            color: "#0f0f0f"
+        });
+    </script>
+</body>
+</html>

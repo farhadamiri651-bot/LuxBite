@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Order Menu</title>
+  <link rel="stylesheet" href="minu.css">
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important;
+        }
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                opacity 0.3s ease;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ffffff;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ffffff;
+        }
+
+        body.cursor-hover .cursor-outline {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body.cursor-clicking .cursor-outline {
+            transform: translate(-50%, -50%) scale(0.9);
+            border-width: 3px;
+        }
+  </style>
+</head>
+
+<body>
+<div class="cursor-dot"></div>
+   <div class="cursor-outline"></div>
+  <script>
+    const dot = document.querySelector(".cursor-dot");
+    const outline = document.querySelector(".cursor-outline");
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let outlineX = 0;
+    let outlineY = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.opacity = "1";
+      outline.style.opacity = "1";
+
+      dot.style.left = `${mouseX}px`;
+      dot.style.top = `${mouseY}px`;
+    });
+    function animate() {
+      outlineX += (mouseX - outlineX) * 0.12;
+      outlineY += (mouseY - outlineY) * 0.12;
+
+      outline.style.left = `${outlineX}px`;
+      outline.style.top = `${outlineY}px`;
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+    window.addEventListener("mouseover", (e) => {
+      if (e.target.closest("a, button")) {
+        document.body.classList.add("cursor-hover");
+      } else {
+        document.body.classList.remove("cursor-hover");
+      }
+    });
+
+    window.addEventListener("mousedown", () => document.body.classList.add("cursor-clicking"));
+    window.addEventListener("mouseup", () => document.body.classList.remove("cursor-clicking"));
+  </script>
+  <div class="menu-container">
+    <h1>🍔 Order Menu</h1>
+
+    <div class="menu-item" data-price="5">
+      <span>Ashake</span>
+      <span>$5</span>
+      <span class="qty">0</span>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="menu-item" data-price="8">
+      <span>Beryani</span>
+      <span>$8</span>
+      <span class="qty">0</span>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="menu-item" data-price="3">
+      <span>Qably</span>
+      <span>$3</span>
+      <span class="qty">0</span>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="menu-item" data-price="2">
+      <span>Soft Drink</span>
+      <span>$2</span>
+      <span class="qty">0</span>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="menu-item" data-price="5">
+      <span>Qourma</span>
+      <span>$5</span>
+      <span class="qty">0</span>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <div class="menu-item" data-price="5">
+      <span>Manto</span>
+      <span>$5</span>
+      <span class="qty">0</span>
+      <button class="order-btn">Order</button>
+    </div>
+
+    <a href="/loader.html">
+      <button class="bttn">Buy Now</button>
+    </a>
+
+    <a href="/produt.html">
+      <button class="bttns">Cancel</button>
+    </a>
+  </div>
+
+  <script>
+    const orderButtons = document.querySelectorAll(".order-btn");
+
+    orderButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const menuItem = button.parentElement;
+        const qtyEl = menuItem.querySelector(".qty");
+
+        let qty = Number(qtyEl.textContent);
+        qtyEl.textContent = qty + 1;
+      });
+    });
+
+  </script>
+</body>
+
+</html>

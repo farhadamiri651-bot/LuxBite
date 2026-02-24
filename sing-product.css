@@ -1,0 +1,33 @@
+body{
+    font-family: playpen sans;
+}
+.div{
+    border: 2px #1d1d1d solid;
+    border-radius: 5px;
+    padding: 20px;
+    justify-items: center;
+}
+input{
+    margin-bottom: 20px;
+    margin-top: 20px;
+    border-top: 0px ;
+    border-left: 0px ;
+    border-right: 0px ;
+    border-bottom: 1px rgb(42, 125, 173) solid;
+}
+.resetbtn{
+    margin-right: 1px;
+    background-color: red;
+    color: white;
+    border: 1px red solid;
+    padding: 4px 68px;
+    font-size: 16px;
+}
+.signupbtn{
+    margin-right: 1px;
+    background-color: green;
+    color: white;
+    border: 1px green solid;
+    padding: 4px 67px;
+    font-size: 16px;
+}
